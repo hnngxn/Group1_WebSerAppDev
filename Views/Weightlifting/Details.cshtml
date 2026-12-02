@@ -1,0 +1,41 @@
+﻿@model Group1_WebSerAppDev.Models.TrainingSession
+
+<h2>Training Session</h2>
+
+<h4>@Model.SessionDate.ToShortDateString()</h4>
+
+<p>@Model.GeneralComments</p>
+
+<a asp-controller="WorkoutEntries"
+   asp-action="Create"
+   asp-route-sessionId="@Model.Id"
+   class="btn btn-primary">
+    Add Exercise
+</a>
+
+<hr />
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Exercise</th>
+            <th>Sets</th>
+            <th>RPE</th>
+            <th>Volume</th>
+            <th>Comments</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var workout in Model.Workouts)
+        {
+            <tr>
+                <td>@workout.ExerciseName</td>
+                <td>@workout.Sets</td>
+                <td>@workout.RPE</td>
+                <td>@workout.VolumeLifted</td>
+                <td>@workout.Comments</td>
+            </tr>
+        }
+    </tbody>
+</table>

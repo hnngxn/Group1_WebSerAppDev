@@ -1,0 +1,56 @@
+﻿@model Group1_WebSerAppDev.Models.WorkoutEntry
+
+<h2>Add Workout</h2>
+
+<form asp-action="Create"
+      asp-route-sessionId="@ViewBag.SessionId"
+      method="post">
+
+    <div class="mb-3">
+        <label asp-for="ExerciseName">Exercise</label>
+        <input asp-for="ExerciseName"
+               class="form-control"
+               placeholder="Squat, Bench Press, BB Row..." />
+        <span asp-validation-for="ExerciseName"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Sets">Sets</label>
+        <input asp-for="Sets"
+               class="form-control"
+               placeholder="5,5,5,5,5" />
+        <span asp-validation-for="Sets"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="RPE"></label>
+        <input asp-for="RPE"
+               type="number"
+               step="0.5"
+               class="form-control"
+               placeholder="8.0" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="VolumeLifted"></label>
+        <input asp-for="VolumeLifted"
+               type="number"
+               step="0.5"
+               class="form-control"
+               placeholder="500" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Comments"></label>
+        <textarea asp-for="Comments"
+                  class="form-control"
+                  placeholder="Optional comments..."></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Save Workout
+    </button>
+
+</form>

@@ -2,4 +2,34 @@
     ViewData["Title"] = "Weightlifting";
 }
 
-<h1>Lifting</h1>
+<h2>Training History</h2>
+
+<a asp-action="Create" class="btn btn-primary">
+    New Training Session
+</a>
+
+<table class="table mt-3">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Comments</th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var session in Model)
+        {
+            <tr>
+                <td>@session.SessionDate.ToShortDateString()</td>
+                <td>@session.GeneralComments</td>
+                <td>
+                    <a asp-action="Details"
+                       asp-route-id="@session.Id">
+                        View Session
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
