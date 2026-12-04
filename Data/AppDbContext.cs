@@ -13,6 +13,10 @@ namespace Group1_WebSerAppDev.Data
         public DbSet<CardioActivity> CardioActivities { get; set; }
         public DbSet<ActivityPace> ActivityPaces { get; set; }
 
+        public DbSet<TrainingSession> TrainingSessions { get; set; }
+
+        public DbSet<WorkoutEntry> WorkoutEntries { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Photo>().HasData(
@@ -53,6 +57,43 @@ namespace Group1_WebSerAppDev.Data
                 new ActivityPace { Id = 8, CardioActivityId = 6, Description = "100 watts, moderate", Met = 7.0 },
                 new ActivityPace { Id = 9, CardioActivityId = 7, Description = "Moderate effort", Met = 5.0 },
                 new ActivityPace { Id = 10, CardioActivityId = 8, Description = "100-120 skips/min", Met = 11.8 }
+            );
+
+
+            modelBuilder.Entity<WorkoutEntry>()
+                .HasOne(w => w.TrainingSession)
+                .WithMany(s => s.Workouts)
+                .HasForeignKey(w => w.TrainingSessionId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<WorkoutEntry>()
+                .Property(w => w.Weight)
+                .HasPrecision(18, 2);
+
+            modelBuilder.Entity<WorkoutEntry>()
+                .Property(w => w.RPE)
+                .HasPrecision(18, 2);
+
+            modelBuilder.Entity<WorkoutEntry>()
+                .Property(w => w.VolumeLifted)
+                .HasPrecision(18, 2);
+
+
+            modelBuilder.Entity<TrainingSession>().HasData(
+                new TrainingSession { Id = 1, SessionDate = new DateTime(2026, 12, 1), GeneralComments = "First cardio and strength training session." },
+                new TrainingSession { Id = 2, SessionDate = new DateTime(2026, 12, 2), GeneralComments = "Focused on upper body strength." }
+            );
+
+            modelBuilder.Entity<WorkoutEntry>().HasData(
+            // Training Session 1
+            new WorkoutEntry { Id = 1, TrainingSessionId = 1, ExerciseName = "Running", Sets = "1", RPE = 7, VolumeLifted = 0, Comments = "20 minutes of running." },
+            new WorkoutEntry { Id = 2, TrainingSessionId = 1, ExerciseName = "Squats", Sets = "10,10,10", RPE = 8, VolumeLifted = 1350, Comments = "Three sets of 10 reps." },
+            new WorkoutEntry { Id = 3, TrainingSessionId = 1, ExerciseName = "Plank", Sets = "30,30,30", RPE = 6, VolumeLifted = 0, Comments = "Three 30-second holds." },
+
+            // Training Session 2
+            new WorkoutEntry { Id = 4, TrainingSessionId = 2, ExerciseName = "Bench Press", Sets = "10,8,8", RPE = 8, VolumeLifted = 1300, Comments = "Upper body workout." },
+            new WorkoutEntry { Id = 5, TrainingSessionId = 2, ExerciseName = "Bicep Curls", Sets = "12,12,10", RPE = 7, VolumeLifted = 660, Comments = "Dumbbell curls." },
+            new WorkoutEntry { Id = 6, TrainingSessionId = 2, ExerciseName = "Shoulder Press", Sets = "10,10,8", RPE = 8, VolumeLifted = 560, Comments = "Dumbbell shoulder press." }
             );
         }
     }
