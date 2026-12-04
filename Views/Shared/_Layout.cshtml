@@ -6,7 +6,11 @@
     <title>@ViewData["Title"] - Team Hobbies</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" asp-append-version="true" href="~/css/styles.css" />
     <link rel="stylesheet" href="~/Group1_WebSerAppDev.styles.css" asp-append-version="true" />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    @await RenderSectionAsync("Styles", required: false)
+
 </head>
 <body>
    
@@ -41,7 +45,7 @@
                             <a class="nav-link @(isRollerblading ? "active" : "")" aria-current="@(isRollerblading ? "page" : null)" asp-area="" asp-controller="Rollerblading" asp-action="Index">Rollerblading</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link @(isWeightlifting ? "active" : "")" aria-current="@(isWeightlifting ? "page" : null)" asp-area="" asp-controller="Weightlifting" asp-action="Index">Weightlifting</a>
+                            <a class="nav-link @(isWeightlifting ? "active" : "")" aria-current="@(isWeightlifting ? "page" : null)" asp-area="" asp-controller="TrainingSessions" asp-action="Index">Weightlifting</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link @(isAbout ? "active" : "")" aria-current="@(isAbout ? "page" : null)" asp-area="" asp-controller="About" asp-action="Index">About Us</a>

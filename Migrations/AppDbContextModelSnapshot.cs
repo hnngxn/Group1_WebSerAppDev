@@ -355,6 +355,149 @@ namespace Group1_WebSerAppDev.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Group1_WebSerAppDev.Models.TrainingSession", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("GeneralComments")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("SessionDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("TrainingSessions");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            GeneralComments = "First cardio and strength training session.",
+                            SessionDate = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            GeneralComments = "Focused on upper body strength.",
+                            SessionDate = new DateTime(2026, 12, 2, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        });
+                });
+
+            modelBuilder.Entity("Group1_WebSerAppDev.Models.WorkoutEntry", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Comments")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ExerciseName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<decimal?>("RPE")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("Sets")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("TrainingSessionId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("VolumeLifted")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("Weight")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TrainingSessionId");
+
+                    b.ToTable("WorkoutEntries");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Comments = "20 minutes of running.",
+                            ExerciseName = "Running",
+                            RPE = 7m,
+                            Sets = "1",
+                            TrainingSessionId = 1,
+                            VolumeLifted = 0m,
+                            Weight = 0m
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Comments = "Three sets of 10 reps.",
+                            ExerciseName = "Squats",
+                            RPE = 8m,
+                            Sets = "10,10,10",
+                            TrainingSessionId = 1,
+                            VolumeLifted = 1350m,
+                            Weight = 45m
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Comments = "Three 30-second holds.",
+                            ExerciseName = "Plank",
+                            RPE = 6m,
+                            Sets = "30,30,30",
+                            TrainingSessionId = 1,
+                            VolumeLifted = 0m,
+                            Weight = 0m
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Comments = "Upper body workout.",
+                            ExerciseName = "Bench Press",
+                            RPE = 8m,
+                            Sets = "10,8,8",
+                            TrainingSessionId = 2,
+                            VolumeLifted = 1300m,
+                            Weight = 50m
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Comments = "Dumbbell curls.",
+                            ExerciseName = "Bicep Curls",
+                            RPE = 7m,
+                            Sets = "12,12,10",
+                            TrainingSessionId = 2,
+                            VolumeLifted = 340m,
+                            Weight = 10m
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Comments = "Dumbbell shoulder press.",
+                            ExerciseName = "Shoulder Press",
+                            RPE = 8m,
+                            Sets = "10,10,8",
+                            TrainingSessionId = 2,
+                            VolumeLifted = 560m,
+                            Weight = 20m
+                        });
+                });
+
             modelBuilder.Entity("Group1_WebSerAppDev.Models.ActivityPace", b =>
                 {
                     b.HasOne("Group1_WebSerAppDev.Models.CardioActivity", "CardioActivity")
@@ -366,9 +509,25 @@ namespace Group1_WebSerAppDev.Migrations
                     b.Navigation("CardioActivity");
                 });
 
+            modelBuilder.Entity("Group1_WebSerAppDev.Models.WorkoutEntry", b =>
+                {
+                    b.HasOne("Group1_WebSerAppDev.Models.TrainingSession", "TrainingSession")
+                        .WithMany("Workouts")
+                        .HasForeignKey("TrainingSessionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("TrainingSession");
+                });
+
             modelBuilder.Entity("Group1_WebSerAppDev.Models.CardioActivity", b =>
                 {
                     b.Navigation("Paces");
+                });
+
+            modelBuilder.Entity("Group1_WebSerAppDev.Models.TrainingSession", b =>
+                {
+                    b.Navigation("Workouts");
                 });
 #pragma warning restore 612, 618
         }
