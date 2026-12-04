@@ -17,7 +17,7 @@ namespace Group1_WebSerAppDev.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.0")
+                .HasAnnotation("ProductVersion", "8.0.33")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -405,6 +405,7 @@ namespace Group1_WebSerAppDev.Migrations
                         .HasColumnType("nvarchar(100)");
 
                     b.Property<decimal?>("RPE")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("Sets")
@@ -415,9 +416,11 @@ namespace Group1_WebSerAppDev.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("VolumeLifted")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<decimal>("Weight")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("Id");
@@ -447,7 +450,7 @@ namespace Group1_WebSerAppDev.Migrations
                             Sets = "10,10,10",
                             TrainingSessionId = 1,
                             VolumeLifted = 1350m,
-                            Weight = 0m
+                            Weight = 45m
                         },
                         new
                         {
@@ -469,7 +472,7 @@ namespace Group1_WebSerAppDev.Migrations
                             Sets = "10,8,8",
                             TrainingSessionId = 2,
                             VolumeLifted = 1300m,
-                            Weight = 0m
+                            Weight = 50m
                         },
                         new
                         {
@@ -479,8 +482,8 @@ namespace Group1_WebSerAppDev.Migrations
                             RPE = 7m,
                             Sets = "12,12,10",
                             TrainingSessionId = 2,
-                            VolumeLifted = 660m,
-                            Weight = 0m
+                            VolumeLifted = 340m,
+                            Weight = 10m
                         },
                         new
                         {
@@ -491,7 +494,7 @@ namespace Group1_WebSerAppDev.Migrations
                             Sets = "10,10,8",
                             TrainingSessionId = 2,
                             VolumeLifted = 560m,
-                            Weight = 0m
+                            Weight = 20m
                         });
                 });
 

@@ -85,15 +85,75 @@ namespace Group1_WebSerAppDev.Data
             );
 
             modelBuilder.Entity<WorkoutEntry>().HasData(
-            // Training Session 1
-            new WorkoutEntry { Id = 1, TrainingSessionId = 1, ExerciseName = "Running", Sets = "1", RPE = 7, VolumeLifted = 0, Comments = "20 minutes of running." },
-            new WorkoutEntry { Id = 2, TrainingSessionId = 1, ExerciseName = "Squats", Sets = "10,10,10", RPE = 8, VolumeLifted = 1350, Comments = "Three sets of 10 reps." },
-            new WorkoutEntry { Id = 3, TrainingSessionId = 1, ExerciseName = "Plank", Sets = "30,30,30", RPE = 6, VolumeLifted = 0, Comments = "Three 30-second holds." },
+                // Training Session 1
+                new WorkoutEntry
+                {
+                    Id = 1,
+                    TrainingSessionId = 1,
+                    ExerciseName = "Running",
+                    Sets = "1",
+                    Weight = 0,
+                    RPE = 7,
+                    VolumeLifted = 0,
+                    Comments = "20 minutes of running."
+                },
+                new WorkoutEntry
+                {
+                    Id = 2,
+                    TrainingSessionId = 1,
+                    ExerciseName = "Squats",
+                    Sets = "10,10,10",
+                    Weight = 45,
+                    RPE = 8,
+                    VolumeLifted = 1350,
+                    Comments = "Three sets of 10 reps."
+                },
+                new WorkoutEntry
+                {
+                    Id = 3,
+                    TrainingSessionId = 1,
+                    ExerciseName = "Plank",
+                    Sets = "30,30,30",
+                    Weight = 0,
+                    RPE = 6,
+                    VolumeLifted = 0,
+                    Comments = "Three 30-second holds."
+                },
 
-            // Training Session 2
-            new WorkoutEntry { Id = 4, TrainingSessionId = 2, ExerciseName = "Bench Press", Sets = "10,8,8", RPE = 8, VolumeLifted = 1300, Comments = "Upper body workout." },
-            new WorkoutEntry { Id = 5, TrainingSessionId = 2, ExerciseName = "Bicep Curls", Sets = "12,12,10", RPE = 7, VolumeLifted = 660, Comments = "Dumbbell curls." },
-            new WorkoutEntry { Id = 6, TrainingSessionId = 2, ExerciseName = "Shoulder Press", Sets = "10,10,8", RPE = 8, VolumeLifted = 560, Comments = "Dumbbell shoulder press." }
+                // Training Session 2
+                new WorkoutEntry
+                {
+                    Id = 4,
+                    TrainingSessionId = 2,
+                    ExerciseName = "Bench Press",
+                    Sets = "10,8,8",
+                    Weight = 50,
+                    RPE = 8,
+                    VolumeLifted = 1300,
+                    Comments = "Upper body workout."
+                },
+                new WorkoutEntry
+                {
+                    Id = 5,
+                    TrainingSessionId = 2,
+                    ExerciseName = "Bicep Curls",
+                    Sets = "12,12,10",
+                    Weight = 10,
+                    RPE = 7,
+                    VolumeLifted = 340,
+                    Comments = "Dumbbell curls."
+                },
+                new WorkoutEntry
+                {
+                    Id = 6,
+                    TrainingSessionId = 2,
+                    ExerciseName = "Shoulder Press",
+                    Sets = "10,10,8",
+                    Weight = 20,
+                    RPE = 8,
+                    VolumeLifted = 560,
+                    Comments = "Dumbbell shoulder press."
+                }
             );
         }
     }
